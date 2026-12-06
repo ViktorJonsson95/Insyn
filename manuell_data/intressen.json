@@ -1,0 +1,219 @@
+{
+  "_instruktion": [
+    "Fyll i uppgifter från Riksdagens ekonomiska register eller Regeringskansliets förteckning över statsrådens innehav.",
+    "Båda är allmänna handlingar men publiceras inte på nätet. Se BEGARAN.md för hur man begär ut dem.",
+    "Nyckeln är statsrådets slug (från regeringen.se-adressen). Kör python build.py efteråt.",
+    "kategori: Aktier | Fonder/andra finansiella instrument | Styrelseuppdrag | Anställning | Egen näringsverksamhet | Näringsfastighet | Avtal med tidigare arbetsgivare | Övrigt",
+    "Sätt inga_intressen: true om registret uttryckligen anger att personen inte har några registreringspliktiga intressen."
+  ],
+  "personer": {
+    "ulf-kristersson": {
+      "namn": "Ulf Kristersson",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "anna-tenje": {
+      "namn": "Anna Tenje",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "magnus-demervall": {
+      "namn": "Magnus Demervall",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "elisabeth-svantesson": {
+      "namn": "Elisabeth Svantesson",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "niklas-wykman": {
+      "namn": "Niklas Wykman",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "pal-jonson": {
+      "namn": "Pål Jonson",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "tobias-karlstrom": {
+      "namn": "Tobias Karlström",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "gunnar-strommer": {
+      "namn": "Gunnar Strömmer",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "benjamin-dousa": {
+      "namn": "Benjamin Dousa",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "elisabeth-thand-ringqvist": {
+      "namn": "Elisabeth Thand Ringqvist",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "carl-oskar-bohlin": {
+      "namn": "Carl-Oskar Bohlin",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "emma-ytterell": {
+      "namn": "Emma Ytterell",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "niels-paarup-petersen": {
+      "namn": "Niels Paarup-Petersen",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "nike-orbrink": {
+      "namn": "Nike Örbrink",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "peter-kullgren": {
+      "namn": "Peter Kullgren",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "hanna-mattsson-wagenius": {
+      "namn": "Hanna Mattsson Wagenius",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "parisa-liljestrand": {
+      "namn": "Parisa Liljestrand",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "lina-nordquist": {
+      "namn": "Lina Nordquist",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "jakob-forssmed": {
+      "namn": "Jakob Forssmed",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "jessica-rosencrantz": {
+      "namn": "Jessica Rosencrantz",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "simona-mohamsson": {
+      "namn": "Simona Mohamsson",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "lotta-edholm": {
+      "namn": "Lotta Edholm",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "romina-pourmokhtari": {
+      "namn": "Romina Pourmokhtari",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "ebba-busch": {
+      "namn": "Ebba Busch",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    },
+    "johan-forssell": {
+      "namn": "Johan Forssell",
+      "kalla": "",
+      "handling_daterad": "",
+      "diarienummer": "",
+      "inga_intressen": false,
+      "poster": []
+    }
+  },
+  "_exempel_post": {
+    "kategori": "Styrelseuppdrag",
+    "organisation": "Exempelbolaget AB",
+    "orgnr": "556000-0000",
+    "beskrivning": "Styrelseledamot",
+    "fran": "2021",
+    "till": ""
+  }
+}

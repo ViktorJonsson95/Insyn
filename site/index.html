@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insyn – vad gör regeringen och riksdagen?</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#1f4e79;
+    --ja:#2e7d4f; --nej:#b3261e; --avst:#b7791f; --fr:#c9c6bd;
+    --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header.top{background:#14283d;color:#fff;padding:36px 0 28px}
+  header.top h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+  header.top p{margin:8px 0 0;color:#c9d4df;max-width:720px}
+  header.top .meta{font-size:13px;color:#93a5b8;margin-top:14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 8px}
+  input[type=search]{flex:1 1 240px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dept{margin:30px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;gap:14px;padding:14px;text-decoration:none;color:inherit;border:1px solid transparent;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .card img,.ph{width:64px;height:80px;object-fit:cover;border-radius:10px;background:#e9e6de;flex:none}
+  .card h3{margin:0;font-size:16px;line-height:1.25}
+  .card .t{font-size:13.5px;color:var(--muted);margin:2px 0 8px}
+  .stats{display:flex;gap:10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .stats b{color:var(--ink)}
+  .party{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;display:inline-block}
+  .note{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px 16px;font-size:14px;margin:18px 0}
+  footer{margin:60px 0 40px;font-size:13px;color:var(--muted)}
+
+  /* Detaljvy */
+  .back{display:inline-block;margin:22px 0 6px;text-decoration:none;font-size:14px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;flex-wrap:wrap}
+  .hero img,.hero .ph{width:120px;height:150px}
+  .hero h2{margin:0;font-size:28px;letter-spacing:-.01em}
+  .hero .t{color:var(--muted);margin:4px 0 10px}
+  .kpis{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}
+  .kpi b{display:block;font-size:24px}
+  .kpi span{font-size:13px;color:var(--muted)}
+  .links a{font-size:14px;margin-right:14px}
+  .tabs{display:flex;gap:4px;margin:22px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{background:none;border:0;padding:11px 16px;font-size:15px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+  .tab[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+  .panel{padding:20px 0}
+  .box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
+  .box h4{margin:0 0 10px;font-size:15px}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin:3px 0}
+  .highlight{border-left:4px solid var(--accent)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+  .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .row:last-child{border:0}
+  .row .d{font-size:13px;color:var(--muted);width:92px;flex:none;font-variant-numeric:tabular-nums}
+  .row .m{flex:1;min-width:0}
+  .row .s{font-size:13px;color:var(--muted)}
+  .vote{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;white-space:nowrap}
+  .v-Ja{background:var(--ja)} .v-Nej{background:var(--nej)} .v-Avstår{background:var(--avst)}
+  .bars{display:grid;gap:6px}
+  .bar{display:grid;grid-template-columns:70px 1fr 110px;gap:10px;align-items:center;font-size:13px}
+  .bar .track{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--fr)}
+  .legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin:10px 0 0;flex-wrap:wrap}
+  .more{margin:14px auto 0;display:block}
+  .empty{color:var(--muted);font-style:italic}
+  .tl{position:relative;padding-left:18px}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl .i{position:relative;padding:5px 0}
+  .tl .i::before{content:"";position:absolute;left:-17px;top:12px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+  .tl .i.now::before{background:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Insyn</h1>
+  <p>Vem sitter i regeringen och riksdagen, vad har de drivit, hur har de röstat och vilka uppdrag har de haft? Samlat från öppna källor.</p>
+  <div class="meta" id="meta"></div>
+</div></header>
+<main class="wrap" id="app"><p>Laddar …</p></main>
+<footer class="wrap">
+  Källor: <a href="https://www.regeringen.se/sveriges-regering/">regeringen.se</a> och
+  <a href="https://data.riksdagen.se/">Riksdagens öppna data</a>. Sidan visar data som den publiceras och kan innehålla luckor.
+  Kontrollera alltid mot originalkällan, som är länkad vid varje uppgift.
+</footer>
+
+<script>
+const PARTI = {M:["Moderaterna","#1B49DD"],KD:["Kristdemokraterna","#231977"],L:["Liberalerna","#006AB3"],C:["Centerpartiet","#009933"],
+  S:["Socialdemokraterna","#E8112D"],SD:["Sverigedemokraterna","#B59A00"],V:["Vänsterpartiet","#DA291C"],MP:["Miljöpartiet","#4E9A2A"]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = m => m.slug;
+const partyBadge = p => p ? `<span class="party" style="background:${PARTI[p]?.[1]||"#777"}" title="${esc(PARTI[p]?.[0]||p)}">${esc(p)}</span>` : "";
+const img = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))">` : `<div class="ph"></div>`;
+const num = n => (n ?? 0).toLocaleString("sv-SE");
+
+let DATA, LED, BET, state = {view:"regeringen", q:"", parti:null, sort:"namn"};
+const cache = {};
+const ROST = {J:"Ja", N:"Nej", A:"Avstår", F:"Frånvarande"};
+
+async function init(){
+  const [d, l] = await Promise.all([
+    fetch("data/ministrar.json").then(r => r.json()),
+    fetch("data/ledamoter.json").then(r => r.json()),
+  ]);
+  DATA = d; LED = l.ledamoter;
+  $("#meta").textContent = `${DATA.ministrar.length} statsråd · ${LED.length} riksdagsledamöter · Data hämtad ${new Date(DATA.uppdaterad).toLocaleString("sv-SE",{dateStyle:"long",timeStyle:"short"})}`;
+  addEventListener("hashchange", route);
+  route();
+}
+
+function route(){
+  const h = location.hash.replace(/^#\/?/, "");
+  const vy = h === "riksdagen" ? "riksdagen" : (!h || h === "regeringen") ? "regeringen" : null;
+  if (vy) {
+    if (vy !== state.view) Object.assign(state, {view: vy, q: "", parti: null});
+    renderList();
+  } else {
+    const m = DATA.ministrar.find(x => x.slug === h) || LED.find(x => x.slug === h);
+    m ? renderPerson(m) : renderList();
+  }
+  scrollTo(0,0);
+}
+
+/* ---------------- Listvyer ---------------- */
+function renderList(){
+  const rd = state.view === "riksdagen";
+  const kalla = rd ? LED : DATA.ministrar;
+  const partier = Object.keys(PARTI).filter(p => kalla.some(m => m.parti === p));
+  $("#app").innerHTML = `
+    <nav class="tabs" style="margin-top:22px">
+      <a class="tab" href="#regeringen" aria-selected="${!rd}" style="text-decoration:none">Regeringen (${DATA.ministrar.length})</a>
+      <a class="tab" href="#riksdagen" aria-selected="${rd}" style="text-decoration:none">Riksdagens ledamöter (${LED.length})</a>
+    </nav>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="${rd ? "Sök namn eller valkrets …" : "Sök namn, departement eller ministerpost …"}" value="${esc(state.q)}" aria-label="Sök">
+      ${rd ? `<select id="sort" aria-label="Sortera" style="padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff">
+        ${[["namn","Sortera: namn"],["narvaro","Lägst närvaro (12 mån)"],["avvikelser","Flest röster mot partiet"],["motioner","Flest motioner"],["bolag","Flest bolag i biografin"]]
+          .map(([v,t]) => `<option value="${v}" ${state.sort===v?"selected":""}>${t}</option>`).join("")}
+      </select>` : ""}
+    </div>
+    <div class="toolbar" style="margin-top:0">
+      <button class="chip" data-p="" aria-pressed="${!state.parti}">Alla partier</button>
+      ${partier.map(p => `<button class="chip" data-p="${p}" aria-pressed="${state.parti===p}"><span class="dot" style="background:${PARTI[p][1]}"></span>${esc(PARTI[p][0])}</button>`).join("")}
+    </div>
+    ${rd ? `<p class="s" style="font-size:13px;color:var(--muted);margin:4px 0 0">Visar de som tjänstgör i riksdagen just nu, inklusive ersättare. Statsråd som är lediga från riksdagen finns under Regeringen.</p>` : ""}
+    <div id="list"></div>`;
+  $("#q").addEventListener("input", e => { state.q = e.target.value; drawList(); });
+  $("#sort")?.addEventListener("change", e => { state.sort = e.target.value; drawList(); });
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { state.parti = b.dataset.p || null; renderList(); });
+  drawList();
+}
+
+function drawList(){
+  const q = state.q.toLowerCase();
+  if (state.view === "riksdagen") {
+    const sorters = {
+      namn: (a,b) => a.namn.localeCompare(b.namn, "sv"),
+      narvaro: (a,b) => (a.narvaro_12m ?? 101) - (b.narvaro_12m ?? 101),
+      avvikelser: (a,b) => b.avvikelser - a.avvikelser,
+      motioner: (a,b) => b.antal_motioner - a.antal_motioner,
+      bolag: (a,b) => b.antal_bolag - a.antal_bolag,
+    };
+    const list = LED.filter(m => (!state.parti || m.parti === state.parti) &&
+      (!q || `${m.namn} ${m.valkrets}`.toLowerCase().includes(q))).sort(sorters[state.sort]);
+    $("#list").innerHTML = list.length
+      ? `<p class="s" style="font-size:13px;color:var(--muted)">${list.length} ledamöter</p><div class="grid">${list.map(ledamotCard).join("")}</div>`
+      : `<p class="empty">Inga träffar.</p>`;
+    return;
+  }
+  const list = DATA.ministrar.filter(m => (!state.parti || m.parti === state.parti) &&
+    (!q || [m.namn, m.titel, m.departement].join(" ").toLowerCase().includes(q)));
+  const byDept = {};
+  list.forEach(m => (byDept[m.departement] ||= []).push(m));
+  $("#list").innerHTML = Object.entries(byDept).map(([d, ms]) => `
+    <div class="dept">${esc(d)}</div>
+    <div class="grid">${ms.map(card).join("")}</div>`).join("") || `<p class="empty">Inga träffar.</p>`;
+}
+
+function card(m){
+  return `<a class="card" href="#/${m.slug}">
+    ${img(m.bild, m.namn)}
+    <div>
+      <h3>${esc(m.namn)}</h3>
+      <div class="t">${esc(m.titel)}</div>
+      ${partyBadge(m.parti)}
+      <div class="stats" style="margin-top:8px">
+        ${m.riksdagsledamot ? `<span><b>${num(m.antal_motioner)}</b> motioner</span><span><b>${num(m.antal_roster)}</b> röster</span>` : `<span>Har inte suttit i riksdagen</span>`}
+        ${m.antal_bolag ? `<span><b>${m.antal_bolag}</b> bolag</span>` : ""}
+      </div>
+    </div></a>`;
+}
+
+function ledamotCard(m){
+  const ers = /ersättare/i.test(m.status);
+  return `<a class="card" href="#/${m.slug}">
+    ${img(m.bild, m.namn)}
+    <div style="min-width:0">
+      <h3>${esc(m.namn)}</h3>
+      <div class="t">${esc(m.valkrets || "")}${ers ? " · ersättare" : ""}</div>
+      ${partyBadge(m.parti)}
+      <div class="stats" style="margin-top:8px">
+        <span title="Andel voteringar personen deltog i, senaste 12 månaderna"><b>${m.narvaro_12m ?? "–"}${m.narvaro_12m != null ? " %" : ""}</b> närvaro</span>
+        <span title="Antal röster sedan 2014 där personen röstade annorlunda än majoriteten i sitt parti"><b>${num(m.avvikelser)}</b> mot partiet</span>
+        <span><b>${num(m.antal_motioner)}</b> motioner</span>
+        ${m.antal_bolag ? `<span><b>${m.antal_bolag}</b> bolag</span>` : ""}
+      </div>
+    </div></a>`;
+}
+
+/* ---------------- Personsida ---------------- */
+async function renderPerson(m){
+  const minister = !!m.titel;
+  const back = minister ? `<a class="back" href="#regeringen">← Alla statsråd</a>` : `<a class="back" href="#riksdagen">← Alla ledamöter</a>`;
+  $("#app").innerHTML = `${back}<p>Laddar …</p>`;
+  const p = cache[m.slug] ||= await fetch(`data/person/${m.slug}.json`).then(r => r.json());
+  const s = p.rost_statistik || {};
+  const tabs = p.id
+    ? [["oversikt","Översikt"],["intressen","Ekonomiska intressen"],["kopplingar","Uppdrag"],["motioner",`Motioner (${num(p.motioner.length)})`],["roster",`Röster (${num(p.roster.length)})`]]
+    : [["oversikt","Översikt"],["intressen","Ekonomiska intressen"]];
+  $("#app").innerHTML = `
+    ${back}
+    <section class="hero">
+      ${img(p.bild, p.namn)}
+      <div style="flex:1;min-width:240px">
+        <h2>${esc(p.namn)}</h2>
+        <div class="t">${minister ? `${esc(p.titel)} · ${esc(p.departement)}` : esc(p.status || "Riksdagsledamot")}</div>
+        ${partyBadge(p.parti)} ${p.fodd ? `<span style="color:var(--muted);font-size:14px;margin-left:6px">Född ${esc(p.fodd)}</span>` : ""}
+        ${p.valkrets ? `<span style="color:var(--muted);font-size:14px;margin-left:6px">· ${esc(p.valkrets)}</span>` : ""}
+        ${p.id ? `<div class="kpis">
+          <div class="kpi"><b>${num(p.motioner.length)}</b><span>motioner</span></div>
+          <div class="kpi"><b>${num(p.roster.length)}</b><span>avgivna röster sedan 2014</span></div>
+          <div class="kpi"><b>${s.narvaro_12m ?? "–"}${s.narvaro_12m != null ? " %" : ""}</b><span>närvaro senaste 12 mån</span></div>
+          <div class="kpi"><b>${num(s.avvikelser)}</b><span>röster mot partiet${s.avvikelser_andel != null ? ` (${String(s.avvikelser_andel).replace(".", ",")} %)` : ""}</span></div>
+        </div>` : ""}
+        <div class="links" style="margin-top:14px">
+          ${p.regeringen_url ? `<a href="${esc(p.regeringen_url)}" target="_blank" rel="noopener">regeringen.se ↗</a>` : ""}
+          ${p.riksdagen_url ? `<a href="${esc(p.riksdagen_url)}" target="_blank" rel="noopener">riksdagen.se ↗</a>` : ""}
+        </div>
+      </div>
+    </section>
+    <nav class="tabs" role="tablist">${tabs.map(([k,t],i) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${t}</button>`).join("")}</nav>
+    <div class="panel" id="panel"></div>`;
+  const show = k => {
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.k === k));
+    ({oversikt, intressen, kopplingar, motioner, roster})[k](p);
+  };
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => show(t.dataset.k));
+  show("oversikt");
+}
+
+const splitBio = s => s.split(/\.\s+(?=[A-ZÅÄÖ0-9])/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean);
+function bioBox(p, key, rubrik, cls=""){
+  const v = (p.biografi?.[key] || []).flatMap(splitBio);
+  return v.length ? `<div class="box ${cls}"><h4>${rubrik}</h4><ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+}
+
+function oversikt(p){
+  if (!p.id){
+    $("#panel").innerHTML = `<div class="note">${esc(p.namn)} har inte varit riksdagsledamot, så det finns inga motioner eller voteringar i Riksdagens data. Se <a href="${esc(p.regeringen_url)}" target="_blank" rel="noopener">statsrådets sida på regeringen.se</a> för bakgrund.</div>`;
+    return;
+  }
+  const s = p.rost_statistik || {};
+  const per = s.per_rm || {};
+  const rms = DATA.riksmoten.filter(r => per[r]);
+  const nu = p.uppdrag.filter(u => !u.tom || u.tom >= new Date().toISOString().slice(0,10));
+  $("#panel").innerHTML = `
+    <div class="two">
+      <div class="box"><h4>Närvaro i voteringar per riksmöte</h4>
+        ${rms.length ? `<div class="bars">${rms.map(r => bar(r, per[r])).join("")}</div>
+        <div class="legend"><span><span class="dot" style="background:var(--ja)"></span> Ja</span><span><span class="dot" style="background:var(--nej)"></span> Nej</span><span><span class="dot" style="background:var(--avst)"></span> Avstår</span><span><span class="dot" style="background:var(--fr)"></span> Frånvarande</span></div>
+        ${small(p.titel
+          ? `Statsråd röstar inte i riksdagen. En ersättare tar deras plats. Hög frånvaro under en period betyder oftast att personen satt i regeringen, var föräldraledig eller "kvittade" med en motståndare. Det betyder sällan skolk.`
+          : `Frånvaro kan bero på kvittning (två ledamöter från olika sidor avstår båda), föräldraledighet, sjukdom eller andra uppdrag. Det betyder inte automatiskt skolk.`)}`
+        : `<p class="empty">Inga voteringar registrerade sedan 2014.</p>`}
+      </div>
+      <div class="box"><h4>Pågående uppdrag</h4>
+        ${nu.length ? `<ul>${nu.map(u => `<li><b>${esc(u.roll)}</b> – ${esc(u.organ)} <span style="color:var(--muted);font-size:13px">sedan ${esc(u.from)}</span></li>`).join("")}</ul>` : `<p class="empty">Inga registrerade.</p>`}
+      </div>
+    </div>
+    ${rms.length ? `<div class="box"><h4>Röstar med eller mot partiet</h4>
+      <p style="margin:0">${esc(p.namn)} har röstat annorlunda än majoriteten i sitt parti <b>${num(s.avvikelser)} gånger</b> sedan 2014${s.avvikelser_andel != null ? `. Det är ${String(s.avvikelser_andel).replace(".", ",")} % av alla röster personen har lagt` : ""}.</p>
+      ${small(`Partilinjen räknas som det vanligaste röstalternativet bland partiets närvarande ledamöter i varje votering. Avvikelserna går att filtrera fram under fliken Röster. En avvikelse kan vara en medveten markering, men också ett misstag eller en kvittning.`)}
+    </div>` : ""}
+    ${bioBox(p, "Anställningar", "Tidigare anställningar")}
+    ${bioBox(p, "Utbildning", "Utbildning")}`;
+}
+
+function bar(rm, c){
+  const tot = c.J + c.N + c.A + c.F;
+  const seg = (k, col) => c[k] ? `<span style="width:${c[k]/tot*100}%;background:${col}" title="${ROST[k]}: ${c[k]}"></span>` : "";
+  const narvaro = Math.round((c.J + c.N + c.A) / tot * 100);
+  return `<div class="bar"><span>${rm}</span><div class="track">${seg("J","var(--ja)")}${seg("N","var(--nej)")}${seg("A","var(--avst)")}</div><span style="text-align:right">${narvaro}&nbsp;% närv.</span></div>`;
+}
+
+const KAT_ORDNING = ["Aktier","Fonder/andra finansiella instrument","Styrelseuppdrag","Egen näringsverksamhet","Anställning","Avtal med tidigare arbetsgivare","Näringsfastighet","Övrigt"];
+const small = t => `<p class="s" style="font-size:13px;color:var(--muted);margin:10px 0 0">${t}</p>`;
+
+function intressen(p){
+  const reg = p.register;
+  const koppl = p.kopplingar || [];
+  const bolag = koppl.flatMap(k => k.bolag.map(b => ({...b, text: k.text})));
+  const foreningar = koppl.filter(k => !k.bolag.length && k.kalla === "Uppdrag inom förenings- och näringsliv");
+  let regHtml;
+  if (reg && reg.inga_intressen && !reg.poster?.length) {
+    regHtml = `<p style="margin:0">Registret anger att ${esc(p.namn)} inte har några registreringspliktiga intressen.</p>`;
+  } else if (reg) {
+    const g = {};
+    reg.poster.forEach(x => (g[x.kategori || "Övrigt"] ||= []).push(x));
+    regHtml = KAT_ORDNING.concat(Object.keys(g).filter(k => !KAT_ORDNING.includes(k))).filter(k => g[k]).map(k => `
+      <div class="dept" style="margin:14px 0 2px">${esc(k)}</div>
+      ${g[k].map(x => `<div class="row"><div class="m"><b>${esc(x.organisation)}</b>${x.orgnr ? ` <span class="s">(${esc(x.orgnr)})</span>` : ""}
+        <div class="s">${esc(x.beskrivning)}</div></div><span class="d" style="text-align:right">${esc(x.fran)}${(x.fran || x.till) ? "–" : ""}${esc(x.till)}</span></div>`).join("")}`).join("");
+  } else {
+    regHtml = `<p style="margin:0">De officiella uppgifterna om aktier, styrelseuppdrag och andra ekonomiska intressen är <b>allmänna handlingar</b>. Vem som helst får ta del av dem, men de publiceras inte på nätet. Du begär ut dem själv, gratis och utan att behöva säga vem du är eller varför:</p>
+      <ul style="margin-top:8px">
+        <li><b>Riksdagens ekonomiska register</b> (aktier, styrelseuppdrag i aktiebolag, anställningar, näringsfastigheter): mejla
+          <a href="mailto:registrator.riksdagsforvaltningen@riksdagen.se?subject=Beg%C3%A4ran%20om%20allm%C3%A4n%20handling%20%E2%80%93%20ekonomiska%20registret">registrator.riksdagsforvaltningen@riksdagen.se</a>
+          (<a href="https://www.riksdagen.se/sv/kontakta-riksdagen/" target="_blank" rel="noopener">kontaktsida</a>) och be om registret över ${esc(/[sxz]$/i.test(p.namn) ? p.namn : p.namn + "s")} åtaganden och ekonomiska intressen.</li>
+        ${p.titel ? `<li><b>Regeringskansliets förteckning över statsrådens innehav</b> (finansiella instrument, tidigare anställningar och uppdrag): kontakta Regeringskansliets registrator via
+          <a href="https://www.regeringen.se/kontakt/" target="_blank" rel="noopener">regeringen.se/kontakt</a>.</li>` : ""}
+      </ul>
+      ${small("Be om handlingen i elektronisk form. Papperskopior kan kosta pengar från och med sida 10.")}`;
+  }
+  $("#panel").innerHTML = `
+    <div class="box highlight"><h4>${reg ? "Officiellt register över ekonomiska intressen" : "Så begär du ut de officiella uppgifterna"}</h4>${regHtml}
+      ${reg ? small(`Källa: ${esc(reg.kalla || "–")}${reg.handling_daterad ? `, handling daterad ${esc(reg.handling_daterad)}` : ""}${reg.diarienummer ? `, dnr ${esc(reg.diarienummer)}` : ""}.`) : ""}
+    </div>
+    <div class="box"><h4>Bolag som nämns i biografin</h4>
+      ${bolag.length ? koppl.filter(k => k.bolag.length).map(k => `<div class="row"><div class="m">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px">${k.bolag.map(b => `<span class="chip" style="cursor:default;padding:3px 10px;${b.pagaende ? "border-color:var(--avst);background:#fff4e0" : ""}"><b>${esc(b.namn)}</b>&nbsp;<span style="color:var(--muted)">${esc(b.period)}${b.pagaende ? " pågår?" : ""}</span></span>`).join("")}</div>
+          <div class="s">”${esc(k.text)}”</div></div></div>`).join("")
+        : `<p class="empty">${p.id ? "Inga bolag nämns i Riksdagens biografi." : "Personen finns inte i Riksdagens data, så det finns ingen biografi att läsa."}</p>`}
+      ${bolag.length ? small(`Hämtat från ledamotens egen biografi hos Riksdagen och tolkat automatiskt. Biografin uppdateras inte alltid. Statsråd får inte ha uppdrag som kan rubba förtroendet för dem, så ett uppdrag som står som "pågående" kan redan vara avslutat. Kontrollera mot källan.`) : ""}
+    </div>
+    ${foreningar.length ? `<div class="box"><h4>Föreningar och organisationer</h4><ul>${foreningar.map(k => `<li>${esc(k.text)}</li>`).join("")}</ul></div>` : ""}
+    ${registerVotering()}`;
+}
+
+function registerVotering(){
+  const v = DATA.register_votering; if (!v) return "";
+  const rader = Object.entries(v.per_parti).filter(([p]) => PARTI[p]).sort((a,b) => (b[1].Nej||0) - (a[1].Nej||0));
+  return `<div class="box"><h4>Varför finns registret inte på nätet?</h4>
+    <p style="margin-top:0">Den ${new Date(v.datum).toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"})} röstade riksdagen om ett förslag att publicera ledamöternas ekonomiska register på riksdagens webbplats. Förslaget föll. Så röstade partierna:</p>
+    <div class="bars">${rader.map(([p,c]) => {
+      const tot = Object.values(c).reduce((a,b) => a+b, 0);
+      return `<div class="bar"><span>${partyBadge(p)}</span><div class="track">
+        <span style="width:${(c.Nej||0)/tot*100}%;background:var(--ja)" title="För publicering: ${c.Nej||0}"></span>
+        <span style="width:${(c.Ja||0)/tot*100}%;background:var(--nej)" title="Mot publicering: ${c.Ja||0}"></span></div>
+        <span style="text-align:right">${c.Nej||0} för · ${c.Ja||0} mot</span></div>`; }).join("")}</div>
+    <div class="legend"><span><span class="dot" style="background:var(--ja)"></span> För publicering</span><span><span class="dot" style="background:var(--nej)"></span> Mot (utskottets förslag)</span><span><span class="dot" style="background:var(--fr)"></span> Frånvarande</span></div>
+    ${small(`Betänkande <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.bet)}</a>, punkt ${esc(v.punkt)}. I voteringen betydde Ja att man följde utskottets förslag att inte publicera registret.`)}
+  </div>`;
+}
+
+function kopplingar(p){
+  const tl = p.uppdrag.filter(u => ["uppdrag","Departement","partiuppdrag","talmansuppdrag"].includes(u.typ));
+  const today = new Date().toISOString().slice(0,10);
+  $("#panel").innerHTML = `
+    ${bioBox(p, "Uppdrag inom statliga myndigheter m.m.", "Statliga myndigheter och bolag")}
+    ${bioBox(p, "Kommunala uppdrag", "Kommunala uppdrag")}
+    ${bioBox(p, "Uppdrag inom riksdag och regering", "Riksdag och regering (sammanfattning)")}
+    <div class="box"><h4>Alla registrerade uppdrag</h4>
+      ${tl.length ? `<div class="tl">${tl.map(u => `<div class="i ${(!u.tom || u.tom >= today) ? "now" : ""}"><b>${esc(u.roll)}</b>, ${esc(u.organ)}<div class="s" style="font-size:13px;color:var(--muted)">${esc(u.from)} – ${esc(u.tom && u.tom < today ? u.tom : "pågår")}</div></div>`).join("")}</div>` : `<p class="empty">Inga.</p>`}
+    </div>`;
+}
+
+function listView({items, filters, match, rowHtml, empty}){
+  let q = "", f = "", shown = 50;
+  $("#panel").innerHTML = `<div class="toolbar" style="margin-top:0">
+      <input type="search" id="lq" placeholder="Filtrera …">
+      ${filters.map(([v,t]) => `<button class="chip" data-f="${v}" aria-pressed="${v===""}">${t}</button>`).join("")}
+    </div><div id="lc" class="box"></div>`;
+  const draw = () => {
+    const ql = q.toLowerCase();
+    const res = items.filter(x => match(x, ql, f));
+    $("#lc").innerHTML = res.length
+      ? `<div class="s" style="font-size:13px;color:var(--muted)">${num(res.length)} träffar</div>` + res.slice(0, shown).map(rowHtml).join("") +
+        (res.length > shown ? `<button class="chip more" id="mo">Visa fler (${num(res.length - shown)} kvar)</button>` : "")
+      : `<p class="empty">${empty}</p>`;
+    $("#mo")?.addEventListener("click", () => { shown += 100; draw(); });
+  };
+  $("#lq").oninput = e => { q = e.target.value; shown = 50; draw(); };
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    f = b.dataset.f; shown = 50;
+    document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw();
+  });
+  draw();
+}
+
+function motioner(p){
+  listView({
+    items: p.motioner,
+    filters: [["","Alla"],["forst","Undertecknade först"],["egen","Utan medförfattare"]],
+    match: (m, q, f) => (!q || `${m.titel} ${m.undertitel} ${m.rm}:${m.bet}`.toLowerCase().includes(q)) &&
+      (f !== "forst" || m.forstanamn) && (f !== "egen" || m.medforfattare === 0),
+    rowHtml: m => `<div class="row"><span class="d">${esc(m.datum)}</span><div class="m">
+        <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.titel)}</a>
+        <div class="s">Motion ${esc(m.rm)}:${esc(m.bet)} · ${m.medforfattare ? `${m.medforfattare} medförfattare` : "egen motion"}${m.forstanamn ? " · undertecknade först" : ""}</div></div></div>`,
+    empty: "Inga motioner.",
+  });
+}
+
+async function roster(p){
+  $("#panel").innerHTML = `<p>Laddar betänkanden …</p>`;
+  BET ||= await fetch("data/betankanden.json").then(r => r.json());
+  listView({
+    items: p.roster,
+    filters: [["","Alla"],["J","Ja"],["N","Nej"],["A","Avstår"],["avv","Mot partiet"]],
+    match: (v, q, f) => (!f || (f === "avv" ? v[5] === 1 : v[4] === f)) &&
+      (!q || `${(BET[`${v[1]}:${v[2]}`] || [v[2]])[0]} ${v[1]}:${v[2]}`.toLowerCase().includes(q)),
+    rowHtml: ([datum, rm, bet, punkt, rost, avv]) => {
+      const [titel, dok] = BET[`${rm}:${bet}`] || [bet, null];
+      const url = dok ? `https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/_${dok}` : null;
+      return `<div class="row"><span class="d">${esc(datum)}</span><div class="m">
+        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(titel)}</a>` : esc(titel)}
+        <div class="s">Betänkande ${esc(rm)}:${esc(bet)} · punkt ${punkt}${avv ? ` · <b style="color:var(--avst)">röstade mot partiet</b>` : ""}</div></div>
+        <span class="vote v-${ROST[rost]}">${ROST[rost]}</span></div>`;
+    },
+    empty: "Inga avgivna röster (sedan 2014).",
+  });
+}
+
+init().catch(e => { $("#app").innerHTML = `<div class="note">Kunde inte läsa data: ${esc(e.message)}. Har du kört <code>python build.py</code>?</div>`; });
+</script>
+</body>
+</html>

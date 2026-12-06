@@ -1,0 +1,6 @@
+# API-cache och genererad data – byggs av GitHub Actions
+.cache/
+site/data/
+__pycache__/
+# lokala Claude-inställningar
+.claude/

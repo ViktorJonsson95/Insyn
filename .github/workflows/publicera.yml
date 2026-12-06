@@ -1,0 +1,48 @@
+name: Bygg och publicera
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * *"   # varje natt kl. 04 UTC
+  workflow_dispatch:       # går att köra manuellt under fliken Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Återställ cache (gamla riksmötens voteringspaket m.m.)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: riksdagen-${{ github.run_id }}
+          restore-keys: riksdagen-
+      - name: Hämta data
+        run: python build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
